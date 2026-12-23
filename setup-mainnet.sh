@@ -68,7 +68,7 @@ failed=()
 opt() { local name=$1; shift; echo "-- $name"; "$@" || failed+=("$name"); }
 opt "dnsseed + spv" go build ./coredns-dnsseed/... ./spv/...
 opt "pearl-blake3" cargo build --release --manifest-path pearl-blake3/Cargo.toml
-opt "gateway + py-pearl-mining" uv sync --frozen --package pearl-gateway --package miner-base
+opt "gateway + py-pearl-mining" uv sync --frozen --package pearl-gateway --package miner-base --no-install-package cuda-bindings --no-install-package cuda-python
 opt "desktop wallet" bash -c 'cd apps && pnpm install --frozen-lockfile && pnpm build'
 if [ "${#failed[@]}" -gt 0 ]; then echo "Failed: ${failed[*]}"; else echo "All optional components built."; fi
 echo "Logs: $HOME/pearl-logs    Stop: pkill -INT -x oyster; pkill -INT -x pearld"
